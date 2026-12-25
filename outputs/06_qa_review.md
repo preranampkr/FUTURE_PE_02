@@ -26,3 +26,22 @@ Hooks: all 25 · Scripts: S3, S6, S7, S8 ready to film · S1, S2, S4, S5 ready o
 4. Is a Flurry cut-out / plush OK at the counter?
 5. Who answers Instagram DMs (for "DM PROMPT" CTAs)?
 6. Notice period for custom cakes.
+
+---
+
+## Rebuild QA (Season 1 expansion: 40 episodes)
+Prompt 06 was re-run over all 40 episodes, the FlurryMatch profiles and the overlays, with every price re-checked against the café's menu.
+
+| # | Asset | Check | Problem | Fix |
+|---|---|---|---|---|
+| 11 | S1 AI Cake Ep 1 | Facts | End card said "Biscoff Cheesecake bento from ₹350". The menu says the Biscoff Cheesecake bento is **₹450** (₹350 is the truffle-flavour starting price) | Changed to ₹450 everywhere; custom decoration still [CONFIRM] |
+| 12 | Intern Ep 8 CTA | Honest urgency / invented offer | Draft CTA implied a free Tres-Leches ("on us") | Removed. CTA is now "Come say hi to Flurry. Tres-Leches ₹150." |
+| 13 | FlurryMatch: Mini Pancakes | Facts | "Nutella or Biscoff on request" implied customisation | Changed to "Nutella and Biscoff versions too" (both are on the menu) |
+| 14 | FlurryMatch: Tea | Consistency | App said 93% match; Ep 3 says "98% MATCH" | Both now 98% |
+| 15 | Speedrun (all) | Facts | Same-day bento pickup is still unconfirmed | Bento runs show "ordered at lunch → pickup"; walk-in runs use in-store items (brownie, cake pops, cheesecake) |
+| 16 | Speedrun Ep 6 | Facts | Assumes UPI at the counter | Marked [CONFIRM: UPI accepted] on screen and in the caption |
+| 17 | AI Cake Ep 5 | Invented offer | "You write the prompt" could imply a free giveaway | Marked [CONFIRM: who pays / is it a giveaway] |
+| 18 | Speedrun Ep 8 | Privacy | Message on the cake used a name | Marked as a made-up name |
+| 19 | All animatics | Fake testimonial | Reaction beats could be mistaken for scripted lines | Every reaction beat reads [REAL REACTION, own words], and the player notes this |
+
+**Result:** 40/40 episodes use only menu prices and the café's published hours and outlets. 9 items still need the owner's confirmation (listed on each series page).

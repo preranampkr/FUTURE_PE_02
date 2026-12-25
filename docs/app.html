@@ -75,11 +75,18 @@ body.clean .note{display:none}
 if(location.search.includes('clean')) document.body.classList.add('clean');
 const PEOPLE=[
  {n:"Death by Chocolate",age:"baked today",sp:"slice",ov:{c:'#5c3a28',l:'#2e1d3a'},pct:71,price:"₹140",bio:"Intense. Very intense. Not a first-date dessert.",g:["deep","loyal"],r:["a lot","will keep you up"]},
- {n:"Tea",age:"brewed 2 min ago",sp:"coffee",pct:93,price:"₹25",bio:"Low maintenance. Always there for you. Every single day, 10 AM to 11 PM.",g:["affordable","emotionally available"],r:["you'll take it for granted"]},
+ {n:"Tea",age:"brewed 2 min ago",sp:"coffee",pct:98,price:"₹25",bio:"Low maintenance. Always there for you. Every single day, 10 AM to 11 PM.",g:["affordable","emotionally available"],r:["you'll take it for granted"]},
  {n:"Sizzling Brownie",age:"baked today",sp:"brownie",pct:88,price:"₹150",bio:"Hot. A little dramatic. Makes noise when it arrives.",g:["warm","main character"],r:["loud entrances"]},
  {n:"Lotus Biscoff Cheesecake",age:"chilled today",sp:"slice",pct:96,price:"₹150",bio:"Loves being shared. Hates being shared.",g:["smooth","crunchy side"],r:["complicated"]},
  {n:"Red Velvet",age:"baked today",sp:"slice",ov:{c:'#e0477f',l:'#fff6ea'},pct:84,price:"₹125 pastry",bio:"Main character energy. Looks good in every photo.",g:["iconic","photogenic"],r:["knows it"]},
  {n:"Red Velvet Cookie Tin",age:"baked today",sp:"cookie",ov:{l:'#e0477f',d:'#fff6ea'},pct:90,price:"₹600",bio:"Commitment type. Comes in a tin. Wants to meet your hostel friends.",g:["shares well","long-term"],r:["moves fast"]},
+ {n:"Tiramisu",age:"chilled today",sp:"slice",ov:{c:'#d9a066',l:'#5c3a28'},pct:84,price:"₹160",bio:"Has opinions about coffee. Very layered. Emotionally and literally.",g:["sophisticated","great conversation"],r:["judges your instant coffee"]},
+ {n:"Tres-Leches",age:"soaked today",sp:"cake",pct:87,price:"₹150",bio:"Three kinds of milk. Zero kinds of drama. Soft-hearted.",g:["gentle","comforting"],r:["a little clingy (to the spoon)"]},
+ {n:"Cake Pop",age:"made this morning",sp:"cupcake",ov:{p:'#ff9cc2'},pct:79,price:"₹35",bio:"Small. Cute. On a stick. Perfect for a 20-minute study break.",g:["budget-friendly","fun"],r:["gone too fast"]},
+ {n:"Hot Chocolate",age:"made to order",sp:"coffee",ov:{c:'#8b5a3c'},pct:91,price:"₹70",bio:"Warm hugs in a cup. Loves rainy Manipal evenings.",g:["warm","monsoon-ready"],r:["in-store only"]},
+ {n:"New-York Baked Cheesecake",age:"baked today",sp:"slice",ov:{c:'#ffe066'},pct:89,price:"₹165",bio:"Classic. Dense. Moved to Udupi but still says 'back in New York'.",g:["timeless","rich"],r:["name-drops a lot"]},
+ {n:"Mini Pancakes",age:"flipped just now",sp:"pancake",pct:86,price:"from ₹120",bio:"Comes with friends (many tiny ones). Nutella and Biscoff versions too.",g:["shareable","playful"],r:["always in a group"]},
+ {n:"Oreo Thickshake",age:"blended now",sp:"shake",pct:82,price:"₹130",bio:"Thick. Loyal. Will not fit through a straw on the first try.",g:["filling","reliable"],r:["in-store only","brain freeze"]},
  {n:"Bento Cake",age:"made for you",sp:"bento",pct:100,price:"from ₹350 · 10 flavours",bio:"Small, but makes every ordinary day feel special. Has 10 personalities (flavours).",g:["thoughtful","budget-friendly","10 flavours"],r:["none found"]}
 ];
 const deck=document.getElementById('deck'); let stack=[];

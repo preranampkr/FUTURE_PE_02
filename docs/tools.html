@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Creator Tools · Flurry's UGC Season 1</title>
+<meta name="theme-color" content="#5b3a6e">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#2e1d3a;--plum:#5b3a6e;--pink:#ffd9e6;--berry:#e0477f;--cream:#fff6ea;--mint:#7ee0b5;--butter:#ffe066;--lav:#d9c8f5}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:VT323,monospace;font-size:22px;line-height:1.22;color:var(--ink);background:var(--cream);-webkit-font-smoothing:none}
+a{color:var(--berry)}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+.px{background:#fff;box-shadow:0 -4px 0 0 var(--ink),0 4px 0 0 var(--ink),-4px 0 0 0 var(--ink),4px 0 0 0 var(--ink)}
+.top{background:var(--plum);border-bottom:4px solid var(--ink);padding:12px 0}
+.top a{font-family:"Press Start 2P";font-size:10px;color:var(--butter);text-decoration:none;margin-right:18px}
+section{padding:44px 0;border-bottom:4px solid var(--ink)}
+.kicker{font-family:"Press Start 2P";font-size:10px;color:var(--berry);margin-bottom:10px}
+h2{font-family:"Press Start 2P";font-size:20px;line-height:1.45;color:var(--plum);margin-bottom:10px}
+.lead{font-size:23px;max-width:780px;margin-bottom:22px}
+.btn{font-family:"Press Start 2P";font-size:11px;padding:13px 14px;border:0;cursor:pointer;background:var(--butter);color:var(--ink);box-shadow:0 0 0 4px var(--ink)}
+.btn.m{background:var(--mint)}.btn.p{background:var(--pink)}.btn.w{background:#fff}
+.btn:active{transform:translateY(2px)}
+select,input[type=text]{font:inherit;font-size:21px;padding:8px 10px;border:0;box-shadow:inset 0 0 0 3px var(--ink);background:#fff;color:var(--ink)}
+label{display:flex;flex-direction:column;gap:6px;font-family:"Press Start 2P";font-size:9px;max-width:100%;min-width:0}
+select,input[type=text]{max-width:100%;width:100%}
+.row{display:flex;gap:14px;flex-wrap:wrap;align-items:flex-end;margin-bottom:16px}
+/* timer */
+#rig{position:relative;padding:28px 20px;text-align:center;min-height:340px;background:#00b140;box-shadow:0 0 0 4px var(--ink)}
+#rig.dark{background:#1c1226}#rig.pink{background:var(--pink)}
+.cat{display:inline-block;font-family:"Press Start 2P";font-size:16px;line-height:1.5;padding:10px 12px;background:#2e1d3a;color:var(--mint);box-shadow:0 0 0 4px var(--mint)}
+.clock{display:inline-block;margin:22px 0 16px;font-family:"Press Start 2P";font-size:clamp(34px,8vw,74px);color:var(--mint);background:#2e1d3a;padding:16px 20px;box-shadow:0 0 0 5px var(--mint)}
+.splits{display:flex;flex-direction:column;align-items:center;gap:8px;min-height:40px}
+.split{font-family:"Press Start 2P";font-size:12px;background:#fff;padding:8px 10px;box-shadow:0 0 0 3px var(--ink)}
+.split b{color:var(--berry)}
+.pb{position:absolute;top:64%;left:0;right:0;font-family:"Press Start 2P";font-size:clamp(30px,6vw,52px);color:var(--butter);text-shadow:5px 5px 0 var(--berry);transform:rotate(-8deg);display:none}
+.pb.on{display:block;animation:pop .4s steps(4)}
+@keyframes pop{from{transform:rotate(-8deg) scale(.3)}to{transform:rotate(-8deg) scale(1)}}
+.keys{font-size:19px;color:#6b5878;margin-top:12px}
+kbd{font-family:"Press Start 2P";font-size:9px;background:#fff;padding:3px 6px;box-shadow:0 0 0 2px var(--ink)}
+.full #rig{position:fixed;inset:0;z-index:99;min-height:0;display:flex;flex-direction:column;justify-content:center;align-items:center}
+/* hooks */
+.hooks{display:grid;gap:14px}
+.hk{display:grid;grid-template-columns:150px 1fr auto;gap:14px;align-items:center;padding:14px}
+@media(max-width:700px){.hk{grid-template-columns:1fr}}
+.hk .ty{font-family:"Press Start 2P";font-size:9px;color:var(--berry);line-height:1.6}
+.hk .sp{font-size:22px}
+.hk .os{font-family:"Press Start 2P";font-size:9px;color:var(--plum);margin-top:6px;line-height:1.6}
+.hk .wc{font-size:17px;color:#8a7aa0}
+.hk button{font-family:"Press Start 2P";font-size:8px;padding:8px;border:0;background:var(--mint);cursor:pointer;box-shadow:0 0 0 3px var(--ink)}
+.toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,calc(100% + 60px));visibility:hidden;background:var(--ink);color:var(--butter);font-family:"Press Start 2P";font-size:10px;padding:14px 16px;z-index:120;transition:transform .25s steps(4)}
+.toast.on{visibility:visible;transform:translate(-50%,0)}
+.tip{background:var(--butter);padding:14px 16px;margin-top:20px;font-size:20px}
+</style>
+</head>
+<body>
+<div class="top"><div class="wrap"><a href="index.html">◀ CAMPAIGN BOOK</a><a href="watch.html">▶ WATCH</a><a href="assets.html">⬇ FILMING KIT</a><a href="app.html">💘 FLURRYMATCH</a></div></div>
+
+<section id="timer"><div class="wrap">
+  <div class="kicker">TOOL 1 · FOR THE BENTO SPEEDRUN</div>
+  <h2>⏱ Speedrun timer</h2>
+  <p class="lead">A real on-set timer. Run it full-screen on a laptop or a second phone and film it, or screen-record it on the green background and key it out in CapCut (Chroma key → pick green).</p>
+  <div class="row">
+    <label>CATEGORY<select id="cat"><option>ANY% BENTO RUN</option><option>ANY% BENTO RUN · UDUPI</option><option>LATE-NIGHT% · DEADLINE 11 PM</option><option>CO-OP% · 2 PLAYERS</option><option>EXAM-WEEK% · 20 MIN BREAK</option><option>GLITCH%</option><option>STAFF%</option></select></label>
+    <label>BACKGROUND<select id="bg"><option value="">Green screen</option><option value="dark">Dark</option><option value="pink">Pink</option></select></label>
+    <label>PERSONAL BEST (MM:SS)<input type="text" id="pbIn" value="08:41" size="6"></label>
+  </div>
+  <div id="rig">
+    <div class="cat" id="catL">ANY% BENTO RUN</div><br>
+    <div class="clock" id="clock">00:00.00</div>
+    <div class="splits" id="splits"></div>
+    <div class="pb" id="pb">NEW PB!</div>
+  </div>
+  <div class="row" style="margin-top:20px">
+    <button class="btn m" id="go">▶ START</button><button class="btn" id="sp">SPLIT</button><button class="btn p" id="st">■ FINISH</button><button class="btn w" id="rs">RESET</button><button class="btn w" id="fs">⛶ FULL SCREEN</button>
+  </div>
+  <p class="keys">Keys: <kbd>SPACE</kbd> start / split · <kbd>ENTER</kbd> finish · <kbd>R</kbd> reset · <kbd>F</kbd> full screen · <kbd>ESC</kbd> exit</p>
+  <div class="tip">⚠ Safety rule for every run: <b>walk, don't run</b>, and never film while crossing a road. The "speed" comes from ordering ahead on WhatsApp.</div>
+</div></section>
+
+<section id="hooks" style="background:var(--lav)"><div class="wrap">
+  <div class="kicker">TOOL 2 · PROMPT 02, AS A TOY</div>
+  <h2>🪝 Hook generator</h2>
+  <p class="lead">Pick a series, a product and a moment. It fills the 5 hook templates from Prompt 02 (POV · Confession · Question · Pattern break · Format-native) and checks the word limits. It works offline from templates, so it's instant; run Prompt 02 with an AI for fresher ideas.</p>
+  <div class="row">
+    <label>SERIES<select id="hs"></select></label>
+    <label>PRODUCT<select id="hp"></select></label>
+    <label>THE MOMENT (WHO / WHEN)<input type="text" id="hm" value="you survived end-sems" size="26"></label>
+    <button class="btn" id="hg">🎲 GENERATE</button>
+  </div>
+  <div class="hooks" id="hout"></div>
+</div></section>
+
+<div class="toast" id="toast"></div>
+<script>
+const $=s=>document.querySelector(s);
+const toast=t=>{const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),1600)};
+
+/* ---------- speedrun timer ---------- */
+let t0=0,run=false,acc=0,raf,splits=[];
+const fmt=ms=>{const s=ms/1000,m=Math.floor(s/60);return String(m).padStart(2,'0')+':'+String(Math.floor(s%60)).padStart(2,'0')+'.'+String(Math.floor(ms/10)%100).padStart(2,'0')};
+const now=()=>acc+(run?performance.now()-t0:0);
+function tick(){$('#clock').textContent=fmt(now());raf=requestAnimationFrame(tick)}
+let AC; function beep(f,d=.08){try{AC=AC||new AudioContext();const o=AC.createOscillator(),g=AC.createGain();o.type='square';o.frequency.value=f;g.gain.setValueAtTime(.06,AC.currentTime);g.gain.exponentialRampToValueAtTime(.0001,AC.currentTime+d);o.connect(g).connect(AC.destination);o.start();o.stop(AC.currentTime+d)}catch(e){}}
+function start(){if(run)return;run=true;t0=performance.now();tick();beep(880);$('#pb').classList.remove('on')}
+function split(){if(!run){start();return}const n=splits.length+1,v=now();splits.push(v);const lbl=['ORDER ✅','ROUTE 🗺','ACQUIRED 🎂'][n-1]||'SPLIT';$('#splits').insertAdjacentHTML('beforeend',`<div class="split">SPLIT ${n}: ${lbl} <b>${fmt(v)}</b></div>`);beep(1320)}
+function finish(){if(!run)return;acc=now();run=false;cancelAnimationFrame(raf);$('#clock').textContent=fmt(acc);
+  const [m,s]=($('#pbIn').value||'99:99').split(':').map(Number);const pb=(m*60+s)*1000;
+  if(acc<pb){$('#pb').textContent='NEW PB!';$('#pb').classList.add('on');[523,659,784,1047].forEach((f,i)=>setTimeout(()=>beep(f,.12),i*90));$('#pbIn').value=fmt(acc).slice(0,5)}
+  else{$('#pb').textContent='GG!';$('#pb').classList.add('on');beep(392,.3)}}
+function reset(){run=false;acc=0;splits=[];cancelAnimationFrame(raf);$('#clock').textContent='00:00.00';$('#splits').innerHTML='';$('#pb').classList.remove('on')}
+$('#go').onclick=start;$('#sp').onclick=split;$('#st').onclick=finish;$('#rs').onclick=reset;
+$('#fs').onclick=()=>document.body.classList.toggle('full');
+$('#cat').onchange=e=>$('#catL').textContent=e.target.value;
+$('#bg').onchange=e=>$('#rig').className=e.target.value;
+addEventListener('keydown',e=>{if(['INPUT','SELECT'].includes(e.target.tagName))return;
+  if(e.code==='Space'){e.preventDefault();split()} if(e.key==='Enter')finish(); if(e.key==='r'||e.key==='R')reset();
+  if(e.key==='f'||e.key==='F')document.body.classList.toggle('full'); if(e.key==='Escape')document.body.classList.remove('full')});
+
+/* ---------- hook generator ---------- */
+const PRODUCTS=[['a bento cake','₹350'],['a Sizzling Brownie','₹150'],['a Biscoff cheesecake','₹150'],['a ₹25 tea','₹25'],['a cookie dough tin','₹550'],['cake pops','₹35'],['a 1 kg birthday cake','₹1,200']];
+const SER={
+ ai:{name:'AI-Designed Cake',native:p=>[`I gave AI one prompt. Flurry's had to bake ${p}.`,'ONE PROMPT > REAL CAKE']},
+ intern:{name:'Flurry the Intern',native:p=>[`(8-bit blip) Today's task for the cloud: ${p}.`,'FLURRY THE INTERN · DAY ?']},
+ speed:{name:'Bento Speedrun',native:p=>[`Any-percent run for ${p}. Timer starts… now.`,'ANY% RUN ⏱ 00:00']},
+ doc:{name:'Wildlife Documentary',native:p=>[`Here, the student approaches its prey: ${p}.`,'EPISODE ?: THE …']},
+ match:{name:'FlurryMatch',native:p=>[`My most compatible match tonight? ${p[0].toUpperCase()+p.slice(1)}.`,'IT\'S A MATCH 💘']}};
+$('#hs').innerHTML=Object.entries(SER).map(([k,v])=>`<option value="${k}">${v.name}</option>`).join('');
+$('#hp').innerHTML=PRODUCTS.map((p,i)=>`<option value="${i}">${p[0]} (${p[1]})</option>`).join('');
+const words=s=>s.replace(/\([^)]*\)/g,'').trim().split(/\s+/).filter(Boolean).length;
+function gen(){
+  const s=$('#hs').value,[p,price]=PRODUCTS[$('#hp').value],mo=($('#hm').value||'you need a win').trim().replace(/[.!?]$/,'');
+  const pick=a=>a[Math.floor(Math.random()*a.length)];
+  const H=[
+   ['POV',pick([`POV: ${mo}, and ${p} is the only plan.`,`POV: ${mo}. Celebrate with ${p}.`]),pick(['POV: '+mo.toUpperCase().slice(0,26),'POV: THIS IS YOUR SIGN'])],
+   ['Confession',pick([`Nobody celebrates when ${mo}. So I did.`,`I'll be honest: ${p} fixed my week.`]),pick(['NOBODY CELEBRATES THIS','I\'LL BE HONEST…'])],
+   ['Question',pick([`Why does nobody celebrate when ${mo}?`,`Is ${p} for ${price} the best idea I've had?`]),pick(['WHY NOT CELEBRATE?',price+' WELL SPENT?'])],
+   ['Pattern break',pick([`This ${price} decision changed my whole evening.`,`I ordered ${p} for no reason. Kidding, ${mo}.`]),pick([price+' CHANGED MY EVENING','NO REASON (THERE\'S A REASON)'])],
+   ['★ Format-native',...SER[s].native(p)]];
+  $('#hout').innerHTML=H.map(h=>{const w=words(h[1]),ow=h[2].split(/\s+/).length,ok=w<=12&&ow<=8;
+    return `<div class="hk px"><div class="ty">${h[0].toUpperCase()}</div><div><div class="sp">"${h[1]}"</div><div class="os">ON SCREEN: ${h[2]}</div><div class="wc">${w} spoken words ${w<=12?'✅':'⚠ over 12'} · ${ow} on-screen words ${ow<=8?'✅':'⚠ over 8'}</div></div><button data-c="${encodeURIComponent(h[1]+' | '+h[2])}">COPY</button></div>`}).join('');
+  document.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>navigator.clipboard?.writeText(decodeURIComponent(b.dataset.c)).then(()=>toast('HOOK COPIED!')));
+}
+$('#hg').onclick=gen;gen();
+</script>
+</body>
+</html>

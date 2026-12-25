@@ -15,7 +15,7 @@ All scripts: vertical 9:16, filmed on a phone, burned-in captions. Music notes d
 | 11–17 | At Flurry's counter: showing the design on the phone to the baker; baker nods, "doable" | CAN THEY MAKE IT? | "Then I took it to Flurry's and asked… can you make this?" |
 | 17–23 | Time-lapse: piping green buttercream leaves on a bento | (timer) 🎂 | (upbeat sound builds) |
 | 23–27 | Split screen: AI image | real cake; then the roommate opening the box, real reaction | AI vs REAL | [REAL REACTION: roommate's own words] |
-| 27–32 | Cake held up at the counter | BISCOFF CHEESECAKE BENTO · FROM ₹350 [CONFIRM custom price] | "Prompt your cake. Flurry's, Manipal. Link in bio." |
+| 27–32 | Cake held up at the counter | BISCOFF CHEESECAKE BENTO · ₹450 (+ custom design [CONFIRM]) | "Prompt your cake. Flurry's, Manipal. Link in bio." |
 | End card | Pixel Flurry with a chef hat | PROMPT YOUR CAKE → WHATSAPP | 8-bit jingle |
 
 **CTA:** "Tell us who it's for on WhatsApp. We'll design it with you."

@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Filming Kit · Flurry's UGC Season 1</title>
+<meta name="theme-color" content="#5b3a6e">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#2e1d3a;--plum:#5b3a6e;--pink:#ffd9e6;--berry:#e0477f;--cream:#fff6ea;--mint:#7ee0b5;--butter:#ffe066;--lav:#d9c8f5}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:VT323,monospace;font-size:22px;line-height:1.22;color:var(--ink);background:var(--cream);-webkit-font-smoothing:none}
+a{color:var(--berry)}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+.px{background:#fff;box-shadow:0 -4px 0 0 var(--ink),0 4px 0 0 var(--ink),-4px 0 0 0 var(--ink),4px 0 0 0 var(--ink)}
+.top{background:var(--plum);border-bottom:4px solid var(--ink);padding:12px 0}
+.top a{font-family:"Press Start 2P";font-size:10px;color:var(--butter);text-decoration:none;margin-right:18px}
+header{background:var(--mint);border-bottom:4px solid var(--ink);padding:44px 0}
+h1{font-family:"Press Start 2P";font-size:26px;line-height:1.45;text-shadow:4px 4px 0 #fff}
+header p{font-size:25px;max-width:780px;margin:12px 0 20px}
+.btn{font-family:"Press Start 2P";font-size:11px;padding:14px 16px;border:0;cursor:pointer;background:var(--butter);color:var(--ink);text-decoration:none;display:inline-block;box-shadow:0 0 0 4px var(--ink);margin:0 12px 12px 0}
+.btn.p{background:#fff}
+section{padding:44px 0}
+h2{font-family:"Press Start 2P";font-size:15px;line-height:1.5;color:var(--plum);margin-bottom:14px}
+.how{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+@media(max-width:860px){.how{grid-template-columns:repeat(2,1fr)}}
+.how .px{padding:14px}.how b{font-family:"Press Start 2P";font-size:18px;color:var(--berry);display:block;margin-bottom:8px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:18px}
+.it{display:block;text-decoration:none;color:inherit}
+.it .th{aspect-ratio:9/16;background-color:#888;background-image:linear-gradient(45deg,#aaa 25%,transparent 25%),linear-gradient(-45deg,#aaa 25%,transparent 25%),linear-gradient(45deg,transparent 75%,#aaa 75%),linear-gradient(-45deg,transparent 75%,#aaa 75%);background-size:16px 16px;background-position:0 0,0 8px,8px -8px,-8px 0;box-shadow:0 0 0 3px var(--ink);overflow:hidden}
+.it img{width:100%;height:100%;object-fit:cover;display:block}
+.it span{display:block;font-size:17px;margin-top:6px;word-break:break-all}
+.it:hover .th{box-shadow:0 0 0 3px var(--berry)}
+.cut{display:grid;grid-template-columns:200px 1fr;gap:24px;padding:20px;align-items:center}
+@media(max-width:640px){.cut{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="top"><div class="wrap"><a href="index.html">◀ CAMPAIGN BOOK</a><a href="watch.html">▶ WATCH</a><a href="tools.html">⚙ TOOLS</a></div></div>
+<header><div class="wrap">
+  <h1>Filming kit 🎬</h1>
+  <p>Everything a creator or staff member needs to make the real ads look like the animatics: <b>43 transparent overlays</b>, <b>5 end cards</b> and a <b>printable Flurry</b>. All 1080×1920, ready for CapCut or InShot.</p>
+  <a class="btn" href="assets/flurry-filming-kit.zip" download>⬇ DOWNLOAD EVERYTHING (ZIP)</a><a class="btn p" href="assets/flurry-cutout.pdf" target="_blank">🖨 PRINT FLURRY (PDF)</a>
+</div></header>
+
+<section><div class="wrap">
+  <h2>▶ HOW TO USE AN OVERLAY (CAPCUT)</h2>
+  <div class="how">
+    <div class="px"><b>1</b>Import your phone clip (vertical 9:16).</div>
+    <div class="px"><b>2</b>Overlay → Add overlay → pick the PNG. It already sits in the right spot.</div>
+    <div class="px"><b>3</b>Stretch it to fill the frame (it's exactly 1080×1920).</div>
+    <div class="px"><b>4</b>Trim it to the beat in the script. End with the series end card.</div>
+  </div>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap">
+  <div class="cut px">
+    <img src="img/cutout.png" alt="Printable Flurry cut-out preview" style="width:100%;box-shadow:0 0 0 3px var(--ink)">
+    <div><h2>▶ FLURRY, IN REAL LIFE</h2><p>Print on thick paper, cut along the dashed line and tape an ice-cream stick to the back. It comes with an "INTERN" badge for Days 1–20 and a "HEAD OF VIBES" badge for the Day 30 finale. This is the whole cast of <i>Flurry the Intern</i>.</p><p style="margin-top:12px"><a class="btn" href="assets/flurry-cutout.pdf" target="_blank">OPEN PDF</a></p></div>
+  </div>
+</div></section>
+<div id="groups"></div>
+<script src="assets/manifest.js"></script>
+<script>
+const G=[['🤖 AI-DESIGNED CAKE','ai-'],['☁️ FLURRY THE INTERN','intern-'],['⏱️ BENTO SPEEDRUN','speedrun-|stamp-'],['🦒 WILDLIFE DOCUMENTARY','doc-'],['💘 FLURRYMATCH','match-'],['✦ UNIVERSAL','rec-|open-']];
+Promise.resolve(window.ASSET_MANIFEST).then(m=>{
+  const card=f=>`<a class="it" href="assets/${f}" download><div class="th"><img src="assets/${f}" loading="lazy" alt="${f}"></div><span>${f.split('/').pop()}</span></a>`;
+  let h=G.map(([t,re])=>{const fs=m.overlays.filter(f=>new RegExp('^overlays/('+re+')').test(f));return `<section style="padding-top:0"><div class="wrap"><h2>▶ ${t} · ${fs.length}</h2><div class="grid">${fs.map(card).join('')}</div></div></section>`}).join('');
+  h+=`<section style="padding-top:0"><div class="wrap"><h2>▶ END CARDS · ${m.endcards.length}</h2><div class="grid">${m.endcards.map(card).join('')}</div></div></section>`;
+  document.getElementById('groups').innerHTML=h;
+});
+</script>
+</body>
+</html>

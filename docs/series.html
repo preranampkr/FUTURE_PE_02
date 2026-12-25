@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Series · Flurry's UGC Season 1</title>
+<meta name="theme-color" content="#5b3a6e">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#2e1d3a;--plum:#5b3a6e;--pink:#ffd9e6;--berry:#e0477f;--cream:#fff6ea;--mint:#7ee0b5;--butter:#ffe066;--lav:#d9c8f5;--c:#ffe066}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:VT323,monospace;font-size:22px;line-height:1.22;color:var(--ink);background:var(--cream);-webkit-font-smoothing:none}
+a{color:var(--berry)}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+.px{background:#fff;box-shadow:0 -4px 0 0 var(--ink),0 4px 0 0 var(--ink),-4px 0 0 0 var(--ink),4px 0 0 0 var(--ink),inset -4px -4px 0 rgba(46,29,58,.08)}
+.p2{font-family:"Press Start 2P",monospace;line-height:1.6}
+.ribbon{background:var(--ink);color:var(--butter);text-align:center;font-size:18px;padding:6px 10px}
+.hud{position:sticky;top:0;z-index:50;background:var(--plum);border-bottom:4px solid var(--ink)}
+.hud .wrap{display:flex;gap:10px;align-items:center;padding-top:10px;padding-bottom:10px;overflow-x:auto}
+.hud a{font-family:"Press Start 2P";font-size:9px;color:var(--lav);text-decoration:none;white-space:nowrap;padding:8px 10px}
+.hud a.on{background:var(--c);color:var(--ink);box-shadow:0 0 0 3px var(--ink)}
+.hud a.home{color:var(--butter);margin-right:6px}
+header.hero{background:var(--c);border-bottom:4px solid var(--ink);background-image:linear-gradient(rgba(255,255,255,.4) 2px,transparent 2px),linear-gradient(90deg,rgba(255,255,255,.4) 2px,transparent 2px);background-size:28px 28px}
+header.hero .wrap{display:grid;grid-template-columns:150px 1fr;gap:28px;align-items:center;padding-top:44px;padding-bottom:44px}
+@media(max-width:640px){header.hero .wrap{grid-template-columns:1fr}.hero .ic{width:96px}}
+.hero .ic svg{width:100%;height:auto;display:block}
+.kicker{font-family:"Press Start 2P";font-size:10px;color:var(--berry);margin-bottom:10px}
+h1{font-family:"Press Start 2P";font-size:28px;line-height:1.4;color:var(--ink);text-shadow:4px 4px 0 #fff}
+.hero p{font-size:25px;max-width:760px;margin-top:12px}
+.facts{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.facts span{font-size:19px;background:#fff;padding:2px 10px;box-shadow:0 0 0 3px var(--ink)}
+section{padding:48px 0}
+h2{font-family:"Press Start 2P";font-size:17px;line-height:1.5;color:var(--plum);margin-bottom:18px}
+.bible{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+@media(max-width:860px){.bible{grid-template-columns:1fr}}
+.bible .px{padding:18px}
+.bible h3{font-family:"Press Start 2P";font-size:10px;color:var(--berry);margin-bottom:10px}
+.bible ul{list-style:none}.bible li{padding-left:22px;position:relative;margin-bottom:6px}
+.bible li::before{content:"▶";position:absolute;left:0;font-size:13px;top:4px;color:var(--plum)}
+.prod{display:grid;grid-template-columns:repeat(2,1fr);gap:20px;margin-top:20px}
+@media(max-width:760px){.prod{grid-template-columns:1fr}}
+.prod .px{padding:16px}
+.prod b{font-family:"Press Start 2P";font-size:9px;color:var(--plum);display:block;margin-bottom:6px}
+.prod .warn{background:var(--butter)}
+table{width:100%;border-collapse:collapse;font-size:20px}
+th,td{text-align:left;padding:8px 10px;border-bottom:2px dashed #d9cde3;vertical-align:top}
+th{font-family:"Press Start 2P";font-size:9px;color:var(--plum)}
+td.os{font-family:"Press Start 2P";font-size:9px;line-height:1.6}
+.tw{overflow-x:auto}
+.eplist{display:flex;flex-direction:column;gap:30px}
+.ep{display:grid;grid-template-columns:240px 1fr;gap:24px;padding:20px}
+@media(max-width:760px){.ep{grid-template-columns:1fr}.ep video{max-width:260px}}
+.ep video{width:100%;display:block;background:#000;box-shadow:0 0 0 4px var(--ink);aspect-ratio:9/16}
+.ep .no{font-family:"Press Start 2P";font-size:9px;background:var(--ink);color:var(--butter);display:inline-block;padding:5px 7px}
+.ep h3{font-family:"Press Start 2P";font-size:14px;line-height:1.5;color:var(--plum);margin:8px 0}
+.ep .line{font-size:20px;color:#6b5878}
+.ep .hook{margin:10px 0;padding:10px 12px;background:var(--pink);font-size:21px}
+.ep .hook b,.ep .cta b{font-family:"Press Start 2P";font-size:8px;color:var(--berry);display:block;margin-bottom:4px}
+.ep details{margin-top:10px}
+.ep summary{font-family:"Press Start 2P";font-size:9px;cursor:pointer;padding:10px 0;color:var(--plum)}
+.ep .cta{margin-top:10px;padding:10px 12px;background:#dff7ea;font-size:20px}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.btn{font-family:"Press Start 2P";font-size:9px;padding:10px 12px;border:0;cursor:pointer;background:var(--butter);color:var(--ink);text-decoration:none;box-shadow:0 0 0 3px var(--ink);display:inline-block}
+.btn.m{background:var(--mint)}.btn.l{background:var(--lav)}
+.toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,calc(100% + 60px));visibility:hidden;background:var(--ink);color:var(--butter);font-family:"Press Start 2P";font-size:10px;padding:14px 16px;z-index:99;transition:transform .25s steps(4)}
+.toast.on{visibility:visible;transform:translate(-50%,0)}
+footer{background:var(--ink);color:var(--lav);padding:30px 0;text-align:center}
+footer a{color:var(--mint)}
+.next{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+</style>
+</head>
+<body>
+<div class="ribbon">Student project · campaign <b>concept</b> for Flurry's Bake n Brew. Videos are pixel animatics (moving storyboards), not the final phone-filmed ads.</div>
+<nav class="hud"><div class="wrap" id="nav"></div></nav>
+<header class="hero"><div class="wrap"><div class="ic" id="ic"></div><div><div class="kicker" id="kick"></div><h1 id="name"></h1><p id="premise"></p><div class="facts" id="facts"></div></div></div></header>
+
+<section><div class="wrap">
+  <h2>▶ THE FORMAT BIBLE</h2>
+  <p style="font-size:21px;margin-bottom:18px;max-width:800px">Everything a new staff member needs to film any episode: what never changes (so viewers recognise the series) and what changes (so it never gets boring).</p>
+  <div class="bible">
+    <div class="px"><h3>WHY IT WORKS</h3><ul id="why"></ul></div>
+    <div class="px"><h3>FIXED EVERY EPISODE</h3><ul id="fixed"></ul></div>
+    <div class="px"><h3>CHANGES EVERY EPISODE</h3><ul id="var"></ul></div>
+  </div>
+  <div class="prod">
+    <div class="px"><b>CAST</b><span id="cast"></span></div>
+    <div class="px"><b>PROPS</b><span id="props"></span></div>
+    <div class="px"><b>RISK → FIX</b><span id="risk"></span></div>
+    <div class="px warn"><b>❓ CONFIRM WITH THE OWNER</b><span id="confirm"></span></div>
+  </div>
+</div></section>
+
+<section style="background:var(--pink);border-top:4px solid var(--ink);border-bottom:4px solid var(--ink)"><div class="wrap">
+  <h2>▶ 5 HOOKS TO A/B TEST</h2>
+  <div class="px tw" style="padding:10px"><table id="hooks"></table></div>
+  <p style="font-size:18px;margin-top:10px;color:#7a6a86">★ = test first. Every hook: ≤ 12 spoken words, works with the sound off.</p>
+</div></section>
+
+<section><div class="wrap">
+  <h2 id="epsTitle">▶ ALL 8 EPISODES</h2>
+  <div class="eplist" id="eps"></div>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap next" id="next"></div></section>
+<footer><div class="wrap"><p><a href="index.html">Campaign Book</a> · <a href="watch.html">Watch all 40</a> · <a href="assets.html">Filming assets</a> · <a href="https://github.com/preranampkr/FUTURE_PE_02">Repo & prompts</a></p></div></footer>
+<div class="toast" id="toast"></div>
+
+<script src="pixel.js"></script>
+<script src="data/episodes.js"></script>
+<script>
+const $=s=>document.querySelector(s);
+const HOOKS={
+ ai:[['★ Format-native','I gave AI one prompt. A real bakery had to make it.','ONE PROMPT > REAL CAKE'],['POV',"POV: you let AI design your roommate's birthday cake.",'POV: AI DESIGNED THIS 🎂'],['Confession',"I can't bake, so I asked AI and Flurry's to do it.","I CAN'T BAKE. SO…"],['Question','Can a ₹350 cake look like an AI fever dream?','AI DREAM vs REAL CAKE'],['Pattern break',"This cake didn't exist an hour ago.","THIS DIDN'T EXIST 1 HR AGO"]],
+ intern:[['★ Format-native','(8-bit blip)','FLURRY THE INTERN · DAY 1'],['POV','POV: your new intern is a cloud.','OUR NEW INTERN IS A CLOUD'],['Confession','We hired an intern. It has no hands.','IT HAS NO HANDS'],['Question','Who let the cloud answer our WhatsApp?','WHO LET THE CLOUD ON WHATSAPP'],['Pattern break','(silence, then a sad 8-bit sound)','DAY 8: FELL ASLEEP AT 10:58 PM']],
+ speed:[['★ Format-native','Any-percent bento run. Timer starts… now.','ANY% BENTO RUN ⏱ 00:00'],['POV',"POV: it's her birthday in 20 minutes.",'BIRTHDAY IN 20 MIN'],['Confession',"I've been practising this route for a week.",'DAY 7 OF PRACTICE'],['Question','How fast can you get a birthday cake in Manipal?','HOW FAST?'],['Pattern break','World record is 6 minutes. I have a plan.','WR: 6:00 · ME: ??']],
+ doc:[['★ Format-native','Here, at 10:47 PM, the student approaches the watering hole.','EP. 1: THE NOCTURNAL STUDENT'],['POV','You are the student. And you are being observed.','YOU ARE BEING OBSERVED'],['Confession',"Scientists still don't know why they order it sizzling.",'WHY SIZZLING? 🧐'],['Question','What drives the herd here every night until 11?','WHAT DRIVES THE HERD?'],['Pattern break','Rarely seen: a student awake at 10 AM.','RARE SIGHTING: 10 AM']],
+ match:[['★ Format-native',"(swipe sound) Okay. Who's on FlurryMatch tonight?","WHO'S ON FLURRYMATCH TONIGHT"],['POV','POV: single for 3 years and then she shows up.','THEN SHE SHOWED UP'],['Confession','I swiped left on everything. Then I saw the bento.','SWIPED LEFT ON EVERYTHING'],['Question',"Red flag or green flag: 'hot, a little dramatic'?",'🚩 OR 💚?'],['Pattern break','My most compatible match costs ₹25.','98% MATCH · ₹25']]};
+const ids=Object.keys(SERIES_META);
+let sid=new URLSearchParams(location.search).get('s'); if(!SERIES_META[sid]) sid='ai';
+const m=SERIES_META[sid], eps=EPISODES.filter(e=>e.s===sid);
+document.title=m.name+" · Flurry's UGC Season 1";
+document.documentElement.style.setProperty('--c',m.col);
+$('#nav').innerHTML='<a class="home" href="index.html">◀ BOOK</a>'+ids.map(k=>`<a href="series.html?s=${k}" class="${k===sid?'on':''}">${SERIES_META[k].name.toUpperCase()}</a>`).join('')+'<a href="watch.html">▶ WATCH ALL</a>';
+$('#ic').innerHTML=svg(m.ic);
+$('#kick').textContent=(m.hero?'HERO SERIES · ':'SERIES · ')+'8 EPISODES · '+eps.reduce((a,e)=>a+e.b.reduce((x,b)=>x+b[0],0),0)+' SECONDS OF SCRIPT';
+$('#name').textContent=m.name;
+$('#premise').textContent=m.premise;
+const plats=[...new Set(eps.flatMap(e=>e.plat.split(/ \+ /)))];
+$('#facts').innerHTML=plats.map(p=>`<span>${p}</span>`).join('')+`<span>${m.tags}</span>`;
+const li=a=>a.map(x=>`<li>${x}</li>`).join('');
+$('#why').innerHTML=li(m.why);$('#fixed').innerHTML=li(m.fixed);$('#var').innerHTML=li(m.variable);
+$('#cast').textContent=m.cast;$('#props').textContent=m.props;$('#risk').textContent=m.risk;$('#confirm').textContent=m.confirm;
+$('#hooks').innerHTML='<tr><th>TYPE</th><th>SPOKEN</th><th>ON-SCREEN TEXT</th></tr>'+HOOKS[sid].map(h=>`<tr><td style="${h[0][0]=='★'?'color:var(--berry)':''}">${h[0]}</td><td>"${h[1]}"</td><td class="os">${h[2]}</td></tr>`).join('');
+const toast=t=>{const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),1600)};
+$('#eps').innerHTML=eps.map(e=>{
+  const id=e.s+'-'+e.n, dur=e.b.reduce((a,b)=>a+b[0],0); let t=0;
+  const rows=e.b.map(b=>{const s=t;t+=b[0];const ex=b[5]||{};
+    const vis=[b[1],b[2]?b[2].split(' ').map(a=>a.split('@')[0]).join(', '):'',ex.type?'typing: "'+ex.type+'"':'',ex.chat?'chat: '+ex.chat.map(c=>'"'+c[1]+'"').join(' / '):'',ex.profile?'profile: '+ex.profile:'',ex.timer?'timer on':''].filter(Boolean).join(' · ');
+    return `<tr><td>${s}–${t}s</td><td>${vis}</td><td class="os">${b[3]==='—'?'':b[3]}</td><td>${b[4]}${ex.sfx?' <i style="color:#8a7aa0">♪ '+ex.sfx+'</i>':''}</td></tr>`}).join('');
+  return `<article class="ep px" id="ep${e.n}">
+    <div><video src="media/${id}.mp4" poster="media/${id}.jpg" controls playsinline preload="none"></video></div>
+    <div><span class="no">EP ${e.n} · ${dur}s</span><h3>${e.t}</h3>
+      <div class="line">${e.prod} · ${e.plat} · Films: ${e.who}</div>
+      <div class="hook"><b>HOOK (0–3 S)</b>"${e.hook}"</div>
+      <details><summary>▶ FULL SCRIPT (${e.b.length} BEATS)</summary><div class="tw"><table><tr><th>TIME</th><th>VISUAL</th><th>ON-SCREEN</th><th>AUDIO</th></tr>${rows}</table></div></details>
+      <div class="cta"><b>CTA</b>${e.cta}</div>
+      <div class="row"><a class="btn" href="watch.html?ep=${id}">▶ INTERACTIVE PLAYER</a><button class="btn m" data-cap="${encodeURIComponent(e.cap+'\n\n'+m.tags)}">COPY CAPTION</button><a class="btn l" href="media/${id}.mp4" download>⬇ MP4</a></div>
+    </div></article>`}).join('');
+document.querySelectorAll('[data-cap]').forEach(b=>b.onclick=()=>navigator.clipboard?.writeText(decodeURIComponent(b.dataset.cap)).then(()=>toast('CAPTION COPIED!')));
+// only one video plays at a time
+document.querySelectorAll('video').forEach(v=>v.addEventListener('play',()=>document.querySelectorAll('video').forEach(o=>o!==v&&o.pause())));
+const i=ids.indexOf(sid), prev=ids[(i+ids.length-1)%ids.length], next=ids[(i+1)%ids.length];
+$('#next').innerHTML=`<a class="btn l" href="series.html?s=${prev}">◀ ${SERIES_META[prev].name.toUpperCase()}</a><a class="btn" href="series.html?s=${next}">${SERIES_META[next].name.toUpperCase()} ▶</a>`;
+</script>
+</body>
+</html>
