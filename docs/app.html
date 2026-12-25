@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1">
+<title>FlurryMatch · a made-up dessert dating app (ad prop)</title>
+<meta name="theme-color" content="#e0477f">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#2e1d3a;--plum:#5b3a6e;--pink:#ffd9e6;--berry:#e0477f;--cream:#fff6ea;--mint:#7ee0b5;--butter:#ffe066;--lav:#d9c8f5}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{font-family:VT323,monospace;font-size:22px;color:var(--ink);background:var(--plum);display:flex;justify-content:center;overflow:hidden;-webkit-font-smoothing:none;touch-action:manipulation}
+.p2{font-family:"Press Start 2P",monospace}
+.app{width:100%;max-width:430px;height:100%;background:var(--pink);background-image:linear-gradient(#ffc6da 2px,transparent 2px),linear-gradient(90deg,#ffc6da 2px,transparent 2px);background-size:24px 24px;display:flex;flex-direction:column;position:relative}
+header{display:flex;align-items:center;justify-content:space-between;padding:14px 16px;background:var(--berry);color:#fff;border-bottom:4px solid var(--ink)}
+header .logo{display:flex;align-items:center;gap:8px;font-family:"Press Start 2P";font-size:13px}
+header .logo span.ic{width:26px;height:26px;display:inline-block}
+header .loc{font-size:18px;color:#ffe3ee}
+.deck{flex:1;position:relative;margin:18px 18px 0}
+.card{position:absolute;inset:0;background:var(--cream);box-shadow:0 -4px 0 0 var(--ink),0 4px 0 0 var(--ink),-4px 0 0 0 var(--ink),4px 0 0 0 var(--ink),0 12px 0 0 rgba(46,29,58,.25);display:flex;flex-direction:column;touch-action:none;user-select:none;will-change:transform}
+.card .pic{flex:1;min-height:0;background:linear-gradient(160deg,#fce1e4,#f8cba6);display:grid;place-items:center;position:relative;border-bottom:4px solid var(--ink)}
+.card .pic .spr{width:58%;max-width:220px;aspect-ratio:1}
+.card .pct{position:absolute;top:12px;left:12px;font-family:"Press Start 2P";font-size:10px;background:var(--ink);color:var(--butter);padding:7px 8px}
+.card .stamp{position:absolute;top:30px;font-family:"Press Start 2P";font-size:18px;padding:8px 10px;border:4px solid;opacity:0;transform:rotate(-14deg)}
+.stamp.like{left:18px;color:#1d9b5a;border-color:#1d9b5a}
+.stamp.nope{right:18px;color:var(--berry);border-color:var(--berry);transform:rotate(14deg)}
+.card .info{padding:14px 16px 16px}
+.card h2{font-family:"Press Start 2P";font-size:15px;line-height:1.4;color:var(--plum)}
+.card h2 small{font-size:11px;color:var(--berry)}
+.card .meta{font-size:19px;color:#7a6a86;margin:4px 0 8px}
+.card .bio{font-size:22px;line-height:1.15;margin-bottom:10px}
+.flags{display:flex;flex-wrap:wrap;gap:6px}
+.flag{font-size:18px;background:#fff;padding:1px 8px;box-shadow:0 0 0 2px var(--ink)}
+.flag.g{background:#dff7ea}.flag.r{background:#ffe1e8}
+.btns{display:flex;justify-content:center;gap:34px;padding:20px 0 22px}
+.round{width:68px;height:68px;border:0;cursor:pointer;font-size:30px;background:#fff;box-shadow:0 -4px 0 0 var(--ink),0 4px 0 0 var(--ink),-4px 0 0 0 var(--ink),4px 0 0 0 var(--ink),inset -4px -4px 0 rgba(0,0,0,.1);transition:transform .08s}
+.round:active{transform:translateY(3px)}
+.round.no{color:var(--berry)}.round.yes{color:#1d9b5a;background:#dff7ea}
+.empty{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:20px}
+.empty .p2{font-size:12px;line-height:1.7;color:var(--plum)}
+.match{position:absolute;inset:0;z-index:10;background:rgba(46,29,58,.92);display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:26px;color:#fff}
+.match.on{display:flex}
+.match h1{font-family:"Press Start 2P";font-size:24px;line-height:1.5;color:var(--butter);text-shadow:4px 4px 0 var(--berry);margin-bottom:20px;animation:pop .5s steps(4)}
+@keyframes pop{from{transform:scale(.4)}to{transform:scale(1)}}
+.pair{display:flex;gap:18px;align-items:center;margin-bottom:18px}
+.pair .av{width:96px;height:96px;background:var(--cream);padding:8px;box-shadow:0 0 0 4px #fff}
+.pair .hrt{width:34px;height:34px}
+.match p{font-size:24px;margin-bottom:6px}
+.match .price{font-family:"Press Start 2P";font-size:12px;color:var(--mint);margin:8px 0 22px;line-height:1.6}
+.cta{font-family:"Press Start 2P";font-size:12px;padding:15px 16px;border:0;cursor:pointer;color:var(--ink);background:var(--mint);text-decoration:none;display:inline-block;box-shadow:0 -4px 0 0 #fff,0 4px 0 0 #fff,-4px 0 0 0 #fff,4px 0 0 0 #fff;margin-bottom:16px}
+.ghost{background:none;border:0;color:var(--lav);font-family:"Press Start 2P";font-size:10px;cursor:pointer}
+.note{position:absolute;bottom:2px;left:0;right:0;text-align:center;font-size:15px;color:var(--plum);opacity:.8}
+body.clean .note{display:none}
+</style>
+</head>
+<body>
+<div class="app">
+  <header><div class="logo"><span class="ic" data-sprite="heart"></span>FLURRYMATCH</div><div class="loc">📍 Manipal · Udupi</div></header>
+  <div class="deck" id="deck"><div class="empty"><div><div class="p2">NO MORE DESSERTS NEARBY</div><p style="margin-top:10px">Swipe again tomorrow. Or <a href="#" id="reset">start over</a>.</p></div></div></div>
+  <div class="btns"><button class="round no" id="no" aria-label="Swipe left">✕</button><button class="round yes" id="yes" aria-label="Swipe right">♥</button></div>
+  <div class="note">A made-up demo app for Flurry's ads · real menu & prices · add ?clean to hide this line</div>
+  <div class="match" id="match">
+    <h1>IT'S A<br>MATCH!</h1>
+    <div class="pair"><div class="av" data-sprite="flurry"></div><div class="hrt" data-sprite="heart"></div><div class="av" id="mAv"></div></div>
+    <p id="mTxt"></p>
+    <div class="price" id="mPrice"></div>
+    <a class="cta" id="mGo" target="_blank" rel="noopener" href="https://wa.me/918310241351">▶ PLAN THE DATE</a>
+    <button class="ghost" id="keep">KEEP SWIPING</button>
+  </div>
+</div>
+<script src="pixel.js"></script>
+<script>
+if(location.search.includes('clean')) document.body.classList.add('clean');
+const PEOPLE=[
+ {n:"Death by Chocolate",age:"baked today",sp:"slice",ov:{c:'#5c3a28',l:'#2e1d3a'},pct:71,price:"₹140",bio:"Intense. Very intense. Not a first-date dessert.",g:["deep","loyal"],r:["a lot","will keep you up"]},
+ {n:"Tea",age:"brewed 2 min ago",sp:"coffee",pct:93,price:"₹25",bio:"Low maintenance. Always there for you. Every single day, 10 AM to 11 PM.",g:["affordable","emotionally available"],r:["you'll take it for granted"]},
+ {n:"Sizzling Brownie",age:"baked today",sp:"brownie",pct:88,price:"₹150",bio:"Hot. A little dramatic. Makes noise when it arrives.",g:["warm","main character"],r:["loud entrances"]},
+ {n:"Lotus Biscoff Cheesecake",age:"chilled today",sp:"slice",pct:96,price:"₹150",bio:"Loves being shared. Hates being shared.",g:["smooth","crunchy side"],r:["complicated"]},
+ {n:"Red Velvet",age:"baked today",sp:"slice",ov:{c:'#e0477f',l:'#fff6ea'},pct:84,price:"₹125 pastry",bio:"Main character energy. Looks good in every photo.",g:["iconic","photogenic"],r:["knows it"]},
+ {n:"Red Velvet Cookie Tin",age:"baked today",sp:"cookie",ov:{l:'#e0477f',d:'#fff6ea'},pct:90,price:"₹600",bio:"Commitment type. Comes in a tin. Wants to meet your hostel friends.",g:["shares well","long-term"],r:["moves fast"]},
+ {n:"Bento Cake",age:"made for you",sp:"bento",pct:100,price:"from ₹350 · 10 flavours",bio:"Small, but makes every ordinary day feel special. Has 10 personalities (flavours).",g:["thoughtful","budget-friendly","10 flavours"],r:["none found"]}
+];
+const deck=document.getElementById('deck'); let stack=[];
+function build(){
+  deck.querySelectorAll('.card').forEach(c=>c.remove());
+  stack=PEOPLE.slice().reverse().map(p=>{
+    const c=document.createElement('div'); c.className='card';
+    c.innerHTML=`<div class="pic"><span class="pct">${p.pct}% MATCH</span><span class="stamp like">LIKE</span><span class="stamp nope">NOPE</span><div class="spr">${svg(p.sp,p.ov)}</div></div>
+    <div class="info"><h2>${p.n} <small>· ${p.price}</small></h2><div class="meta">${p.age} · Student Plaza / Kunjibettu</div>
+    <div class="bio">${p.bio}</div><div class="flags">${p.g.map(x=>`<span class="flag g">💚 ${x}</span>`).join('')}${p.r.map(x=>`<span class="flag r">🚩 ${x}</span>`).join('')}</div></div>`;
+    c._p=p; deck.appendChild(c); drag(c); return c;
+  });
+}
+function topCard(){return stack[stack.length-1]}
+function fling(dir){
+  const c=topCard(); if(!c) return; stack.pop();
+  c.style.transition='transform .35s ease-in, opacity .35s';
+  c.style.transform=`translateX(${dir*520}px) rotate(${dir*28}deg)`; c.style.opacity='0';
+  c.querySelector(dir>0?'.like':'.nope').style.opacity=1;
+  setTimeout(()=>c.remove(),360);
+  if(dir>0) setTimeout(()=>match(c._p),300);
+}
+function match(p){
+  document.getElementById('mAv').innerHTML=svg(p.sp,p.ov);
+  document.getElementById('mTxt').textContent=`You and ${p.n} like each other.`;
+  document.getElementById('mPrice').textContent=p.price.toUpperCase()+' · FLURRY\'S · OPEN TILL 11 PM';
+  const msg=`Hi Flurry's! I matched with ${p.n} on FlurryMatch 😄 Is it available today?`;
+  document.getElementById('mGo').href='https://wa.me/918310241351?text='+encodeURIComponent(msg);
+  document.getElementById('match').classList.add('on');
+}
+function drag(c){
+  let x0=0,dx=0,on=false;
+  c.addEventListener('pointerdown',e=>{if(c!==topCard())return;on=true;x0=e.clientX;c.setPointerCapture(e.pointerId);c.style.transition='none'});
+  c.addEventListener('pointermove',e=>{if(!on)return;dx=e.clientX-x0;c.style.transform=`translateX(${dx}px) rotate(${dx/18}deg)`;
+    c.querySelector('.like').style.opacity=Math.max(0,dx/120);c.querySelector('.nope').style.opacity=Math.max(0,-dx/120)});
+  c.addEventListener('pointerup',()=>{if(!on)return;on=false;
+    if(Math.abs(dx)>110) fling(Math.sign(dx)); else {c.style.transition='transform .2s';c.style.transform='';c.querySelectorAll('.stamp').forEach(s=>s.style.opacity=0)} dx=0});
+}
+document.getElementById('no').onclick=()=>fling(-1);
+document.getElementById('yes').onclick=()=>fling(1);
+document.getElementById('keep').onclick=()=>document.getElementById('match').classList.remove('on');
+document.getElementById('reset').onclick=e=>{e.preventDefault();build()};
+addEventListener('keydown',e=>{if(e.key==='ArrowLeft')fling(-1);if(e.key==='ArrowRight')fling(1)});
+build(); paint();
+</script>
+</body>
+</html>
