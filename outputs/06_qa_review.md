@@ -41,7 +41,7 @@ Prompt 06 was re-run over all 40 episodes, the FlurryMatch profiles and the over
 | 15 | Speedrun (all) | Facts | Same-day bento pickup is still unconfirmed | Bento runs show "ordered at lunch → pickup"; walk-in runs use in-store items (brownie, cake pops, cheesecake) |
 | 16 | Speedrun Ep 6 | Facts | Assumes UPI at the counter | Marked [CONFIRM: UPI accepted] on screen and in the caption |
 | 17 | AI Cake Ep 5 | Invented offer | "You write the prompt" could imply a free giveaway | Marked [CONFIRM: who pays / is it a giveaway] |
-| 18 | Speedrun Ep 8 | Privacy | Message on the cake used a name | Marked as a made-up name |
+| 18 | All episodes | Privacy | Checked cake messages and chat screens for real people's names | None found; chats use "me" / "them", cake messages use phrases ("6/6 SURVIVED", "FOR AMMA") |
 | 19 | All animatics | Fake testimonial | Reaction beats could be mistaken for scripted lines | Every reaction beat reads [REAL REACTION, own words], and the player notes this |
 
 **Result:** 40/40 episodes use only menu prices and the café's published hours and outlets. 9 items still need the owner's confirmation (listed on each series page).
