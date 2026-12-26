@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Flurry the Intern · Ep 3 · The Free Tea Scam</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@800&family=Permanent+Marker&family=Press+Start+2P&display=swap" rel="stylesheet">
+<style>html,body{margin:0;background:#1c1226}canvas{display:block;width:min(100vw,56.25vh);height:auto;margin:0 auto}</style>
+</head><body>
+<canvas id="c" width="1080" height="1920"></canvas>
+<script src="../pixel.js"></script>
+<script src="free-tea-data.js"></script>
+<script>
+/* Deterministic renderer: renderAt(t) draws the frame for time t (seconds). Used for the MP4 export and for preview. */
+const W = 1080, H = 1920, LW = 180, LH = 340, SC = 6;
+const cv = document.getElementById('c'), ctx = cv.getContext('2d');
+const low = document.createElement('canvas'); low.width = LW; low.height = LH; const g = low.getContext('2d');
+const A = window.AD, L = A.lines;
+const C = {skin:'#9c6440', skin2:'#7d4c2f', hair:'#1b1216', jas:'#fffdf2', ink:'#2e1d3a', bindi:'#d81f3c', blouse:'#8a1c3a',
+  saree:'#1f8a5b', saree2:'#176b46', gold:'#e8b13a', lips:'#6e2626', mouth:'#4a0f1c', lens:'#e8f4ff'};
+const R = (x, y, w, h, c) => { g.fillStyle = c; g.fillRect(Math.round(x), Math.round(y), Math.round(w), Math.round(h)); };
+const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
+const ease = x => { x = clamp(x); return x < .5 ? 2 * x * x : 1 - Math.pow(-2 * x + 2, 2) / 2; };
+const back = x => { x = clamp(x); const c = 1.9; return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); };
+const lineAt = t => L.find(l => t >= l.t0 - .05 && t < l.t1 + .28);
+const mouthAt = (who, t) => (A.mouth[who][Math.round(t * A.fps)] || 0);
+const FX = 40, FY = 170, AX = 114, AY = 108;              // Flurry / Akka anchor points (low-res pixels)
+const BADGE = {x: FX + 19, y: FY + 20};
+
+/* ---------- world ---------- */
+function room(t) {
+  R(0, 0, LW, LH, '#fff6ea');
+  for (let x = 0; x < LW; x += 14) R(x, 0, 7, 196, '#ffe3ee');
+  R(0, 92, LW, 3, '#e0477f');                                   // wall trim
+  // menu board
+  R(27, 19, 126, 64, '#8b5a3c'); R(30, 22, 120, 58, '#2e1d3a');
+  // pendant lamps
+  [14, 166].forEach(x => { R(x, 0, 1, 14, '#2e1d3a'); R(x - 5, 14, 11, 5, '#e0477f'); R(x - 3, 19, 7, 2, '#ffe066'); });
+  // plant
+  R(160, 168, 12, 12, '#d9a066'); R(158, 166, 16, 3, '#b37a45');
+  [[163, 150], [167, 146], [160, 156], [170, 154], [165, 158]].forEach(([x, y]) => R(x, y, 4, 9, '#5fb36d'));
+}
+function counter(t) {
+  R(0, 196, LW, 6, '#5c3a28'); R(0, 202, LW, 54, '#8b5a3c');
+  for (let x = 12; x < LW; x += 30) R(x, 206, 2, 46, '#7a4d33');
+  for (let y = 256; y < LH; y += 10) for (let x = 0; x < LW; x += 10) R(x, y, 10, 10, ((x + y) / 10) % 2 ? '#e9dcf7' : '#d9c8f5');
+  R(0, 256, LW, 2, '#5c3a28');
+  // FREE TEA cardboard sign (taped to counter)
+  R(8, 211, 64, 30, '#d9a066'); R(8, 211, 64, 2, '#c08a50'); R(6, 209, 9, 4, '#f3f0e0'); R(65, 209, 9, 4, '#f3f0e0');
+  // free tea cups on the counter
+  [6, 16, 80, 90].forEach((x, i) => cup(x, 186, t + i * .37));
+}
+function cup(x, y, t) {
+  R(x, y + 2, 8, 8, '#2e1d3a'); R(x + 1, y + 3, 6, 6, '#ffffff'); R(x + 1, y + 3, 6, 2, '#a0653e'); R(x + 8, y + 4, 2, 4, '#2e1d3a');
+  const s = Math.floor(t * 4) % 3; R(x + 2 + (s === 1 ? 1 : 0), y - 3, 1, 2, '#c9bcd6'); R(x + 4 - (s === 2 ? 1 : 0), y - 6, 1, 2, '#c9bcd6');
+}
+
+/* ---------- Flurry (sprite from pixel.js, 2x) ---------- */
+function flurry(x, y, o) {
+  const rows = S.flurry;
+  rows.forEach((row, r) => [...row].forEach((ch, c) => { if (ch !== '.') R(x + c * 2, y + r * 2, 2, 2, PAL[ch]); }));
+  const m = o.mouth || 0;
+  if (o.mood === 'sad' || o.mood === 'happy') {                 // repaint eyes
+    R(x + 10, y + 14, 2, 4, PAL.c); R(x + 20, y + 14, 2, 4, PAL.c);
+    if (o.mood === 'sad') { R(x + 8, y + 15, 4, 1, PAL.k); R(x + 20, y + 15, 4, 1, PAL.k); R(x + 10, y + 16, 2, 2, PAL.k); R(x + 20, y + 16, 2, 2, PAL.k);
+      R(x + 10, y + 19 + ((o.t * 9) % 6), 2, 2, '#6ec6ff'); }
+    else { R(x + 9, y + 15, 1, 1, PAL.k); R(x + 10, y + 14, 2, 1, PAL.k); R(x + 12, y + 15, 1, 1, PAL.k); R(x + 19, y + 15, 1, 1, PAL.k); R(x + 20, y + 14, 2, 1, PAL.k); R(x + 22, y + 15, 1, 1, PAL.k); }
+  }
+  if (m > .12) { const h = 2 + Math.round(m * 4); R(x + 13, y + 18, 6, h, PAL.k); R(x + 14, y + 19, 4, Math.max(1, h - 2), '#e0477f'); }
+  else if (o.mood === 'sad') { R(x + 14, y + 20, 4, 1, PAL.k); R(x + 13, y + 21, 1, 1, PAL.k); R(x + 18, y + 21, 1, 1, PAL.k); }
+  if (o.badge) { R(o.bx ?? (x + 19), o.by ?? (y + 20), 9, 6, '#ffffff'); R(o.bx ?? (x + 19), o.by ?? (y + 20), 9, 2, '#e0477f'); }
+  if (o.shades > 0) { const sy = y + 13 - (1 - o.shades) * 70;
+    R(x + 5, sy, 22, 2, '#111'); R(x + 7, sy + 2, 7, 3, '#111'); R(x + 18, sy + 2, 7, 3, '#111'); R(x + 8, sy + 2, 2, 1, '#666'); R(x + 19, sy + 2, 2, 1, '#666'); }
+}
+
+/* ---------- Akka (the boss) ---------- */
+function akka(x, y, o) {
+  const m = o.mouth || 0;
+  // bun + jasmine (mallige)
+  R(x + 19, y - 5, 11, 10, C.hair); R(x + 20, y - 6, 9, 1, C.hair);
+  [[28, 1], [30, -2], [27, 4], [24, 5], [30, 3]].forEach(([a, b]) => R(x + a, y + b, 2, 2, C.jas)); R(x + 29, y + 5, 2, 1, '#5fb36d');
+  // hair, face
+  R(x - 1, y + 1, 26, 12, C.hair); R(x + 1, y - 1, 22, 3, C.hair);
+  R(x + 2, y + 6, 20, 19, C.skin); R(x + 4, y + 25, 16, 2, C.skin); R(x + 7, y + 27, 10, 1, C.skin);
+  R(x + 3, y + 5, 18, 2, C.hair); R(x + 11, y + 1, 2, 6, '#c2412f');                       // parting with sindoor
+  R(x, y + 6, 3, 9, C.hair); R(x + 21, y + 6, 3, 9, C.hair);
+  R(x, y + 13, 2, 5, C.skin); R(x + 22, y + 13, 2, 5, C.skin); R(x, y + 18, 2, 3, C.gold); R(x + 22, y + 18, 2, 3, C.gold);
+  R(x + 11, y + 8, 2, 2, C.bindi);
+  // brows
+  if (o.angry) { R(x + 5, y + 9, 2, 1, C.hair); R(x + 7, y + 10, 2, 1, C.hair); R(x + 9, y + 11, 1, 1, C.hair); R(x + 17, y + 9, 2, 1, C.hair); R(x + 15, y + 10, 2, 1, C.hair); R(x + 14, y + 11, 1, 1, C.hair); }
+  else { R(x + 5, y + 10, 5, 1, C.hair); R(x + 14, y + 10, 5, 1, C.hair); }
+  // glasses + eyes
+  [4, 13].forEach(gx => { R(x + gx, y + 12, 7, 6, C.ink); R(x + gx + 1, y + 13, 5, 4, C.lens); });
+  R(x + 11, y + 13, 2, 1, C.ink);
+  const twitch = o.twitch && Math.floor(o.t * 9) % 2 === 0;
+  if (o.shock) { R(x + 6, y + 13, 3, 3, C.ink); R(x + 15, y + 13, 3, 3, C.ink); R(x + 6, y + 13, 1, 1, '#fff'); R(x + 15, y + 13, 1, 1, '#fff'); }
+  else { R(x + 6, y + 14, 3, 2, C.ink); if (twitch) R(x + 15, y + 15, 3, 1, C.ink); else R(x + 15, y + 14, 3, 2, C.ink); }
+  // nose, mouth
+  R(x + 11, y + 17, 2, 3, C.skin2); R(x + 10, y + 19, 4, 1, C.skin2);
+  if (m > .12) { const w = m > .55 ? 8 : 6, h = 1 + Math.round(m * 4); R(x + 12 - w / 2, y + 21, w, h + 1, C.lips); R(x + 13 - w / 2, y + 22, w - 2, h, C.mouth); }
+  else if (o.angry || o.twitch) { R(x + 9, y + 22, 6, 1, C.lips); R(x + 8, y + 23, 1, 1, C.lips); R(x + 15, y + 23, 1, 1, C.lips); }
+  else { R(x + 9, y + 22, 6, 1, C.lips); }
+  // neck, blouse, saree with pallu
+  R(x + 8, y + 27, 8, 4, C.skin2);
+  R(x - 7, y + 31, 38, 7, C.blouse); R(x - 9, y + 36, 42, 60, C.saree);
+  for (let i = 0; i < 46; i++) { const px = x + 25 - i * .75; R(px, y + 31 + i, 9, 1, C.saree2); R(px, y + 31 + i, 1, 1, C.gold); R(px + 8, y + 31 + i, 1, 1, C.gold); }
+  // left arm (screen right) resting
+  R(x + 31, y + 33, 6, 6, C.blouse); R(x + 32, y + 39, 5, 22, C.skin); R(x + 32, y + 50, 5, 2, C.gold);
+  // right arm (screen left): down / pointing / reaching to a target
+  const sx = x - 7, sy = y + 36;
+  if (o.reach) { arm(sx, sy, o.reach.x, o.reach.y); }
+  else if (o.point) { R(x - 10, y + 33, 6, 6, C.blouse); arm(sx, sy, sx - 24 * o.point, sy + 2); if (o.point > .8) R(sx - 29, sy + 1, 5, 2, C.skin); }
+  else { R(x - 10, y + 33, 6, 6, C.blouse); R(x - 10, y + 39, 5, 22, C.skin); R(x - 10, y + 50, 5, 2, C.gold); }
+}
+function arm(x0, y0, x1, y1) {
+  R(x0 - 3, y0 - 3, 6, 6, C.blouse);
+  const n = Math.max(1, Math.round(Math.hypot(x1 - x0, y1 - y0)));
+  for (let i = 0; i <= n; i++) { const px = x0 + (x1 - x0) * i / n, py = y0 + (y1 - y0) * i / n; R(px - 2, py - 2, 5, 5, C.skin); if (Math.abs(i - n * .7) < 1.2) R(px - 2, py - 3, 2, 7, C.gold); }
+  R(x1 - 3, y1 - 3, 6, 6, C.skin);
+}
+
+/* ---------- camera ---------- */
+const WIDE = {x: 90, y: 168, z: 1};
+function shot(t) {
+  const keys = [[0, WIDE, 0]];
+  L.forEach(l => {
+    const isB = l.who === 'boss';
+    const z = l.fx === 'punch' ? 1.9 : l.fx === 'shake' ? 1.05 : isB ? 1.4 : 1.45;
+    keys.push([l.t0 - .06, isB ? {x: 124, y: 142, z} : {x: 57, y: 180, z}, l.fx === 'punch' || l.fx === 'shake' ? .07 : .28]);
+    if (l.fx === 'freeze') keys.push([l.t1 + .12, {x: 124, y: 126, z: 2.6}, .05], [l.t1 + .5, {x: 124, y: 126, z: 2.9}, .8]);
+    if (l.fx === 'shades') keys.push([l.t0 + .5, {x: 57, y: 182, z: 1.75}, .3]);
+  });
+  keys.push([A.badge, {x: 86, y: 162, z: 1.3}, .4], [A.fired, {x: 57, y: 182, z: 1.6}, .08], [A.end, WIDE, .01]);
+  let cur = keys[0][1];
+  for (let i = 1; i < keys.length; i++) {
+    const [kt, tg, d] = keys[i]; if (t < kt) break;
+    const p = d ? ease((t - kt) / d) : 1;
+    cur = {x: cur.x + (tg.x - cur.x) * p, y: cur.y + (tg.y - cur.y) * p, z: cur.z + (tg.z - cur.z) * p};
+  }
+  return cur;
+}
+
+/* ---------- text helpers ---------- */
+function outlined(text, x, y, size, fill, stroke = '#111', sw = .17, font = "800 SIZEpx 'Baloo 2'") {
+  ctx.font = font.replace('SIZE', size); ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  ctx.lineJoin = 'round'; ctx.lineWidth = size * sw; ctx.strokeStyle = stroke; ctx.strokeText(text, x, y); ctx.fillStyle = fill; ctx.fillText(text, x, y);
+}
+function wrap(text, size, max) {
+  ctx.font = `800 ${size}px 'Baloo 2'`; const words = text.split(' '), out = []; let line = '';
+  words.forEach(w => { const tr = line ? line + ' ' + w : w; if (ctx.measureText(tr).width > max && line) { out.push(line); line = w; } else line = tr; });
+  out.push(line); return out;
+}
+
+/* ---------- frame ---------- */
+function renderAt(t) {
+  const line = lineAt(t), freeze = L.find(l => l.fx === 'freeze'), shadesL = L.find(l => l.fx === 'shades');
+  const inFreeze = t > freeze.t1 + .1 && t < freeze.t1 + 1.2;
+  const bossLines = L.filter(l => l.who === 'boss'), angry = t > .3;
+  const pointing = bossLines.some(l => t >= l.t0 && t < l.t1 + .25 && l.fx !== 'enter');
+  const bt = t - A.badge;                                     // badge sequence clock
+  // akka enters from the right
+  const enter = back(t / .45), ax = AX + (1 - enter) * 80;
+  // badge path
+  let badge = true, bx, by, reach = null;
+  if (bt > 0 && t < A.fired + 5) {
+    const tgt = {x: BADGE.x + 5, y: BADGE.y + 3};
+    if (bt < 1.0) { const p = ease(bt / 1.0); reach = {x: AX - 7 + (tgt.x - AX + 7) * p, y: AY + 36 + (tgt.y - AY - 36) * p}; }
+    else if (bt < 1.55) { reach = tgt; }
+    else if (bt < 1.95) { const p = ease((bt - 1.55) / .4); reach = {x: tgt.x + 18 * p, y: tgt.y - 14 * p}; bx = reach.x - 4; by = reach.y - 3; }
+    else { badge = 'floor'; }
+  }
+  // ----- world -----
+  room(t);
+  akka(ax, AY + Math.round(Math.sin(t * 2.2) * .6), {mouth: mouthAt('boss', t), angry, t, twitch: inFreeze, shock: line && line.fx === 'freeze' && t > line.t1 - .3,
+    point: !reach && pointing ? clamp((t - (bossLines.find(l => t >= l.t0 && t < l.t1 + .25) || {t0: t}).t0) / .12) : 0, reach});
+  const fired = t >= A.fired, bob = Math.round(Math.sin(t * 3) * 1.2);
+  flurry(FX, FY + bob, {mouth: mouthAt('flurry', t), t, mood: fired ? 'sad' : (line && line.fx === 'hearts' ? 'happy' : ''),
+    shades: t >= shadesL.t0 + .5 && t < A.badge + 1.6 ? ease((t - shadesL.t0 - .5) / .35) : 0, badge: badge === true, bx: bx && bx - 0, by});
+  counter(t);
+  if (badge === 'floor') { R(60, 262, 9, 6, '#ffffff'); R(60, 262, 9, 2, '#e0477f'); }
+  if (bt > 1.95 && bt < 2.5) { const p = ease((bt - 1.95) / .55); R(BADGE.x + 22 - p * 14, BADGE.y + 10 + p * 62, 9, 6, '#fff'); R(BADGE.x + 22 - p * 14, BADGE.y + 10 + p * 62, 9, 2, '#e0477f'); }
+
+  // ----- compose with camera -----
+  const cam = shot(t);
+  let shx = 0, shy = 0;
+  L.forEach(l => { if (l.fx === 'shake' || l.fx === 'punch' || l.fx === 'enter') { const d = t - l.t0; if (d > 0 && d < .45) { const a = (l.fx === 'shake' ? 34 : 14) * (1 - d / .45); shx += Math.sin(d * 90) * a; shy += Math.cos(d * 77) * a; } } });
+  const fd = t - A.fired; if (fd > 0 && fd < .4) { shx += Math.sin(fd * 80) * 18 * (1 - fd / .4); }
+  ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.fillStyle = '#1c1226'; ctx.fillRect(0, 0, W, H);
+  ctx.save(); ctx.translate(W / 2 + shx, H / 2 + shy); ctx.scale(SC * cam.z, SC * cam.z); ctx.translate(-cam.x, -cam.y);
+  ctx.imageSmoothingEnabled = false; ctx.filter = inFreeze ? 'grayscale(.7) contrast(1.1)' : 'none';
+  ctx.drawImage(low, 0, 0); ctx.filter = 'none';
+  // world-space text (menu board, sign, badge, hearts, wave)
+  ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillStyle = '#ffe066'; ctx.font = "4px 'Press Start 2P'"; ctx.fillText("FLURRY'S BAKE N BREW", 90, 30);
+  ctx.font = "4.2px 'Press Start 2P'"; ctx.textAlign = 'left'; ctx.fillStyle = '#ffffff';
+  [['TEA', '₹25'], ['CHEESECAKE', '₹140+'], ['BENTO CAKE', '₹350'], ['BROWNIE', '₹150']].forEach(([a, b], i) => { ctx.fillText(a, 38, 42 + i * 9); ctx.textAlign = 'right'; ctx.fillText(b, 142, 42 + i * 9); ctx.textAlign = 'left'; });
+  ctx.textAlign = 'center'; ctx.fillStyle = '#2e1d3a'; ctx.font = "8.5px 'Permanent Marker'"; ctx.fillText('FREE TEA', 40, 223); ctx.font = "6px 'Permanent Marker'"; ctx.fillText('community love ☁️💕', 40, 234);
+  if (badge === true && bt < 1.55) { ctx.fillStyle = '#2e1d3a'; ctx.font = "1.9px 'Press Start 2P'"; ctx.fillText('INTERN', BADGE.x + 4.5, BADGE.y + 4); }
+  if (line && line.fx === 'hearts') { const d = t - line.t0; ctx.font = '9px serif';
+    for (let i = 0; i < 6; i++) { const p = (d * .9 + i / 6) % 1; ctx.globalAlpha = 1 - p; ctx.fillText('💕', FX + 4 + (i * 9) % 30 + Math.sin(d * 3 + i) * 3, FY - p * 40); } ctx.globalAlpha = 1; }
+  if (line && line.fx === 'wave') { const d = t - line.t0; ctx.save(); ctx.translate(FX + 36, FY + 6); ctx.rotate(Math.sin(d * 14) * .45); ctx.font = '12px serif'; ctx.fillText('👋', 0, 0); ctx.restore(); }
+  if (inFreeze) { ctx.font = "3.4px 'Press Start 2P'"; ctx.fillStyle = '#e0477f'; ctx.fillText('*eye twitch*', 132, 104); }
+  ctx.restore();
+
+  // ----- screen-space overlays -----
+  const bossHit = line && line.who === 'boss' && line.fx !== 'enter' ? 1 - clamp((t - line.t0) / .6) : 0;
+  if (bossHit > 0 || (line && line.fx === 'enter')) { const a = line.fx === 'enter' ? .25 : .35 * bossHit + .12;
+    const gr = ctx.createRadialGradient(W / 2, H / 2, H * .25, W / 2, H / 2, H * .75); gr.addColorStop(0, 'rgba(224,30,60,0)'); gr.addColorStop(1, `rgba(224,30,60,${a})`); ctx.fillStyle = gr; ctx.fillRect(0, 0, W, H); }
+  const bars = inFreeze ? ease((t - freeze.t1 - .1) / .2) : (bt > 0 && t < A.fired) ? ease(bt / .3) : 0;
+  if (bars > 0) { ctx.fillStyle = '#000'; ctx.fillRect(0, 0, W, 210 * bars); ctx.fillRect(0, H - 210 * bars, W, 210 * bars); }
+  // series tag
+  if (t < A.end) { ctx.fillStyle = 'rgba(46,29,58,.85)'; ctx.fillRect(40, 236, 470, 64); ctx.font = "22px 'Press Start 2P'"; ctx.textAlign = 'left'; ctx.textBaseline = 'middle'; ctx.fillStyle = '#ffe066'; ctx.fillText('FLURRY THE INTERN', 62, 260); ctx.fillStyle = '#fff'; ctx.font = "15px 'Press Start 2P'"; ctx.fillText('EP 3 · THE FREE TEA SCAM', 62, 286); }
+  // caption
+  if (line) {
+    const d = t - line.t0, s = d < .16 ? .6 + .55 * back(d / .16) * .73 : 1, boss = line.who === 'boss';
+    const size = boss ? 112 : 86, lines = wrap(line.cap, size, 920), y0 = 470;
+    ctx.save(); ctx.translate(W / 2, y0); ctx.scale(s, s); ctx.rotate(boss ? -.025 : .015);
+    lines.forEach((ln, i) => outlined(ln, 0, i * size * 1.02, size, boss ? '#ffffff' : '#ffe9f2', boss ? '#c4122f' : '#2e1d3a', boss ? .2 : .17));
+    if (line.tr) outlined(line.tr, 0, lines.length * size * 1.02 + 10, 54, '#ffe066', '#111', .16);
+    ctx.restore();
+  }
+  // fired title
+  if (t >= A.fired && t < A.end) { const d = t - A.fired; ctx.fillStyle = `rgba(20,10,30,${.55 * clamp(d / .15)})`; ctx.fillRect(0, 0, W, H);
+    ctx.save(); ctx.translate(W / 2, 760); const s = d < .2 ? .4 + .6 * back(d / .2) : 1; ctx.scale(s, s);
+    outlined('FLURRY HAS', 0, 0, 120, '#fff', '#c4122f', .2); outlined('BEEN FIRED.', 0, 125, 120, '#fff', '#c4122f', .2);
+    if (d > .5) outlined('(day 3 of the internship)', 0, 240, 52, '#ffe066', '#111', .16); ctx.restore(); }
+  // end card
+  if (t >= A.end) { const d = t - A.end, p = ease(d / .35);
+    ctx.save(); ctx.translate(0, (1 - p) * H);
+    const gr = ctx.createLinearGradient(0, 0, 0, H); gr.addColorStop(0, '#ffd9e6'); gr.addColorStop(1, '#d9c8f5'); ctx.fillStyle = gr; ctx.fillRect(0, 0, W, H);
+    ctx.fillStyle = 'rgba(46,29,58,.06)'; for (let y = 0; y < H; y += 36) for (let x = (y / 36) % 2 * 18; x < W; x += 36) ctx.fillRect(x, y, 6, 6);
+    ctx.font = "26px 'Press Start 2P'"; ctx.textAlign = 'center'; ctx.fillStyle = '#5b3a6e'; ctx.fillText('FLURRY THE INTERN · EP 3', W / 2, 330);
+    outlined('TEA ₹25', W / 2, 520, 200, '#ffffff', '#2e1d3a', .16);
+    outlined('not free. sorry Flurry. 😤', W / 2, 680, 62, '#e0477f', '#fff', .14);
+    // big sad flurry with sign
+    g.clearRect(0, 0, LW, LH); flurry(0, 0, {mood: 'sad', t, mouth: 0});
+    ctx.imageSmoothingEnabled = false; ctx.drawImage(low, 0, 0, 32, 28, W / 2 - 192, 790 + Math.sin(t * 3) * 8, 384, 336);
+    ctx.fillStyle = '#d9a066'; ctx.save(); ctx.translate(W / 2, 1210); ctx.rotate(-.04); ctx.fillRect(-250, -62, 500, 124); ctx.fillStyle = '#2e1d3a'; ctx.font = "44px 'Permanent Marker'"; ctx.fillText('will work for chai', 0, 4); ctx.restore();
+    outlined("Flurry's Bake n Brew", W / 2, 1420, 84, '#5b3a6e', '#fff', .12);
+    ctx.font = "800 48px 'Baloo 2'"; ctx.fillStyle = '#2e1d3a'; ctx.fillText('Manipal & Udupi · open 10 AM – 11 PM', W / 2, 1515);
+    ctx.restore(); }
+}
+window.renderAt = renderAt;
+Promise.all(["800 40px 'Baloo 2'", "10px 'Press Start 2P'", "10px 'Permanent Marker'"].map(f => document.fonts.load(f))).then(() => document.fonts.ready).then(() => {
+  window.READY = true;
+  if (!/render=1/.test(location.search)) { const t0 = performance.now(); const loop = () => { renderAt(((performance.now() - t0) / 1000) % A.dur); requestAnimationFrame(loop); }; loop(); }
+});
+</script>
+</body></html>
