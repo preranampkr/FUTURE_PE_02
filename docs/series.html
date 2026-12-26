@@ -69,11 +69,12 @@ footer{background:var(--ink);color:var(--lav);padding:30px 0;text-align:center}
 footer a{color:var(--mint)}
 .next{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 </style>
+<link rel="stylesheet" href="guide.css">
 </head>
 <body>
 <div class="ribbon">Student project · campaign <b>concept</b> for Flurry's Bake n Brew. Videos are pixel animatics (moving storyboards), not the final phone-filmed ads.</div>
 <nav class="hud"><div class="wrap" id="nav"></div></nav>
-<header class="hero"><div class="wrap"><div class="ic" id="ic"></div><div><div class="kicker" id="kick"></div><h1 id="name"></h1><p id="premise"></p><div class="facts" id="facts"></div></div></div></header>
+<header class="hero" data-guide="This page has everything about one series: the idea, what never changes, what to film, and all 8 episodes. Use the menu above to switch series."><div class="wrap"><div class="ic" id="ic"></div><div><div class="kicker" id="kick"></div><h1 id="name"></h1><p id="premise"></p><div class="facts" id="facts"></div></div></div></header>
 
 <section><div class="wrap">
   <h2>▶ THE FORMAT BIBLE</h2>
@@ -87,19 +88,19 @@ footer a{color:var(--mint)}
     <div class="px"><b>CAST</b><span id="cast"></span></div>
     <div class="px"><b>PROPS</b><span id="props"></span></div>
     <div class="px"><b>RISK → FIX</b><span id="risk"></span></div>
-    <div class="px warn"><b>❓ CONFIRM WITH THE OWNER</b><span id="confirm"></span></div>
+    <div class="px warn" data-guide="Questions for the café before filming this series. Nothing here is assumed: if it's not confirmed, the episode doesn't claim it."><b>❓ CONFIRM WITH THE OWNER</b><span id="confirm"></span></div>
   </div>
 </div></section>
 
 <section style="background:var(--pink);border-top:4px solid var(--ink);border-bottom:4px solid var(--ink)"><div class="wrap">
   <h2>▶ 5 HOOKS TO A/B TEST</h2>
-  <div class="px tw" style="padding:10px"><table id="hooks"></table></div>
+  <div class="px tw" style="padding:10px" data-guide="Five opening lines to test. The first 3 seconds decide whether people keep watching, so each hook works even with the sound off."><table id="hooks"></table></div>
   <p style="font-size:18px;margin-top:10px;color:#7a6a86">★ = test first. Every hook: ≤ 12 spoken words, works with the sound off.</p>
 </div></section>
 
 <section><div class="wrap">
   <h2 id="epsTitle">▶ ALL 8 EPISODES</h2>
-  <div class="eplist" id="eps"></div>
+  <div class="eplist" id="eps" data-guide="All 8 episodes. Play the video, open the full script, or copy the caption straight into Instagram."></div>
 </div></section>
 
 <section style="padding-top:0"><div class="wrap next" id="next"></div></section>
@@ -121,7 +122,7 @@ let sid=new URLSearchParams(location.search).get('s'); if(!SERIES_META[sid]) sid
 const m=SERIES_META[sid], eps=EPISODES.filter(e=>e.s===sid);
 document.title=m.name+" · Flurry's UGC Season 1";
 document.documentElement.style.setProperty('--c',m.col);
-$('#nav').innerHTML='<a class="home" href="index.html">◀ BOOK</a>'+ids.map(k=>`<a href="series.html?s=${k}" class="${k===sid?'on':''}">${SERIES_META[k].name.toUpperCase()}</a>`).join('')+'<a href="watch.html">▶ WATCH ALL</a>';
+$('#nav').innerHTML='<a class="home" href="index.html">◀ HOME</a>'+ids.map(k=>`<a href="series.html?s=${k}" class="${k===sid?'on':''}">${SERIES_META[k].name.toUpperCase()}</a>`).join('')+'<a href="watch.html">▶ WATCH ALL</a>';
 $('#ic').innerHTML=svg(m.ic);
 $('#kick').textContent=(m.hero?'HERO SERIES · ':'SERIES · ')+'8 EPISODES · '+eps.reduce((a,e)=>a+e.b.reduce((x,b)=>x+b[0],0),0)+' SECONDS OF SCRIPT';
 $('#name').textContent=m.name;
@@ -153,5 +154,7 @@ document.querySelectorAll('video').forEach(v=>v.addEventListener('play',()=>docu
 const i=ids.indexOf(sid), prev=ids[(i+ids.length-1)%ids.length], next=ids[(i+1)%ids.length];
 $('#next').innerHTML=`<a class="btn l" href="series.html?s=${prev}">◀ ${SERIES_META[prev].name.toUpperCase()}</a><a class="btn" href="series.html?s=${next}">${SERIES_META[next].name.toUpperCase()} ▶</a>`;
 </script>
+<script src="motion.js"></script>
+<script src="guide.js"></script>
 </body>
 </html>

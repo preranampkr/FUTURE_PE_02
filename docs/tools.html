@@ -54,11 +54,12 @@ kbd{font-family:"Press Start 2P";font-size:9px;background:#fff;padding:3px 6px;b
 .toast.on{visibility:visible;transform:translate(-50%,0)}
 .tip{background:var(--butter);padding:14px 16px;margin-top:20px;font-size:20px}
 </style>
+<link rel="stylesheet" href="guide.css">
 </head>
 <body>
-<div class="top"><div class="wrap"><a href="index.html">◀ CAMPAIGN BOOK</a><a href="watch.html">▶ WATCH</a><a href="assets.html">⬇ FILMING KIT</a><a href="app.html">💘 FLURRYMATCH</a></div></div>
+<div class="top"><div class="wrap"><a href="index.html">◀ HOME</a><a href="watch.html">▶ WATCH</a><a href="assets.html">⬇ FILMING KIT</a><a href="app.html">💘 FLURRYMATCH</a></div></div>
 
-<section id="timer"><div class="wrap">
+<section id="timer"><div class="wrap" data-guide="Hi, I'm Flurry! This is a real timer for filming the Bento Speedrun. Run it full screen on a laptop, or record it on green and key it out in CapCut.">
   <div class="kicker">TOOL 1 · FOR THE BENTO SPEEDRUN</div>
   <h2>⏱ Speedrun timer</h2>
   <p class="lead">A real on-set timer. Run it full-screen on a laptop or a second phone and film it, or screen-record it on the green background and key it out in CapCut (Chroma key → pick green).</p>
@@ -80,7 +81,7 @@ kbd{font-family:"Press Start 2P";font-size:9px;background:#fff;padding:3px 6px;b
   <div class="tip">⚠ Safety rule for every run: <b>walk, don't run</b>, and never film while crossing a road. The "speed" comes from ordering ahead on WhatsApp.</div>
 </div></section>
 
-<section id="hooks" style="background:var(--lav)"><div class="wrap">
+<section id="hooks" style="background:var(--lav)"><div class="wrap" data-guide="Stuck on an opening line? Pick a series and a product and it writes 5 hooks, checking each one is short enough.">
   <div class="kicker">TOOL 2 · PROMPT 02, AS A TOY</div>
   <h2>🪝 Hook generator</h2>
   <p class="lead">Pick a series, a product and a moment. It fills the 5 hook templates from Prompt 02 (POV · Confession · Question · Pattern break · Format-native) and checks the word limits. It works offline from templates, so it's instant; run Prompt 02 with an AI for fresher ideas.</p>
@@ -145,5 +146,8 @@ function gen(){
 }
 $('#hg').onclick=gen;gen();
 </script>
+<script src="pixel.js"></script>
+<script src="motion.js"></script>
+<script src="guide.js"></script>
 </body>
 </html>

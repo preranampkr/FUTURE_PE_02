@@ -36,7 +36,10 @@ Full brief: [`01_campaign_brief.md`](01_campaign_brief.md)
 
 ![Series](screenshots/book-series.png)
 
-## 3. Season 1, in depth
+## 3. Start here: the 2-minute tour
+The [home page](https://preranampkr.github.io/FUTURE_PE_02/) is written for the café owner: a phone plays the episodes Reels-style (tap a channel or swipe to switch series), then *how it works in 3 steps*, the 5 series as cards that preview on hover, a sample posting week, and exactly what Flurry's needs to do. **Flurry, the pixel mascot, is a live guide** on every main page: it hops, blinks and explains each section as you scroll (tap-to-talk on phones). The original long-form campaign book is still there as [`book.html`](https://preranampkr.github.io/FUTURE_PE_02/book.html).
+
+## 3b. Season 1, in depth
 | | What it is | Link |
 |---|---|---|
 | 🎬 **40 animatics** | Every episode as a moving 9:16 pixel storyboard with timed captions, characters, speedrun timers, chat screens and 8-bit sound. Exported as real MP4s, so the team can *watch* an ad before filming it. | [Watch](https://preranampkr.github.io/FUTURE_PE_02/watch.html) · [`docs/media/`](docs/media) |

@@ -1,0 +1,53 @@
+/* reveal */
+.pre{opacity:0;transform:translateY(26px);transition:opacity .6s ease,transform .6s cubic-bezier(.2,.8,.2,1)}
+.pre.in{opacity:1;transform:none}
+.card.pre.in:hover{transform:translate(-3px,-3px) rotate(-.6deg)}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* guide */
+.guide{position:fixed;left:18px;bottom:18px;z-index:35;display:flex;align-items:flex-end;gap:10px;pointer-events:none}
+.guide>*{pointer-events:auto}
+.gbody{width:84px;height:84px;border:0;background:none;padding:0;cursor:pointer;position:relative;flex:none}
+.gsprite{display:block;width:84px;height:84px;animation:gbob 2.4s ease-in-out infinite}
+.gsprite svg{width:100%;height:100%;image-rendering:pixelated;filter:drop-shadow(3px 3px 0 rgba(46,29,58,.35))}
+.gshadow{position:absolute;left:18px;right:18px;bottom:-6px;height:8px;background:rgba(46,29,58,.18);border-radius:50%;animation:gshadow 2.4s ease-in-out infinite}
+@keyframes gbob{50%{transform:translateY(-8px)}}
+@keyframes gshadow{50%{transform:scaleX(.75);opacity:.6}}
+.guide.hop .gsprite{animation:ghop .5s cubic-bezier(.3,1.6,.5,1),gbob 2.4s ease-in-out .5s infinite}
+@keyframes ghop{0%{transform:translateY(0) scale(1,1)}30%{transform:translateY(-22px) scale(.92,1.08)}70%{transform:translateY(0) scale(1.1,.9)}100%{transform:none}}
+.gbubble{order:2;max-width:330px;background:#fff;color:var(--ink);padding:14px 16px 10px;box-shadow:0 0 0 3px var(--ink),5px 5px 0 3px var(--ink);position:relative;margin-bottom:46px;font-size:15.5px;line-height:1.45;transform-origin:left bottom;animation:gpop .35s cubic-bezier(.3,1.5,.5,1)}
+.gbubble::before{content:"";position:absolute;left:-15px;bottom:18px;border:9px solid transparent;border-right:12px solid var(--ink)}
+.gbubble::after{content:"";position:absolute;left:-8px;bottom:21px;border:6px solid transparent;border-right:8px solid #fff}
+@keyframes gpop{from{transform:scale(.6);opacity:0}}
+.gname{font-family:"Press Start 2P";font-size:9px;color:var(--berry);margin-bottom:6px}
+.gname span{color:#9a88ab}
+.gtext{margin:0;min-height:3em}
+.gbtns{display:flex;align-items:center;gap:6px;margin-top:8px}
+.gbtns button{font:inherit;font-size:13px;font-weight:800;border:2px solid var(--ink);background:var(--butter);padding:3px 9px;cursor:pointer}
+.gbtns .ghide{background:#fff;margin-left:auto}
+.gbtns .gprev{background:#fff}
+.gcount{font-size:12px;color:#9a88ab;font-weight:700}
+.guide.min .gbubble{display:none}
+.guide.min .gbody{width:56px;height:56px}.guide.min .gsprite{width:56px;height:56px}
+.guide.min .gbody::after{content:"?";position:absolute;right:-4px;top:-4px;width:22px;height:22px;background:var(--berry);color:#fff;border-radius:50%;font:800 14px/22px sans-serif;text-align:center}
+.gspot{animation:gspot 1.6s ease-out 2;outline:3px dashed transparent;outline-offset:6px;border-radius:4px}
+@keyframes gspot{0%{outline-color:transparent}20%{outline-color:var(--berry)}100%{outline-color:transparent}}
+@media(max-width:700px){.guide{left:8px;bottom:8px;right:8px}.gbubble{max-width:none;flex:1;margin-bottom:40px;font-size:14.5px}.gbody,.gsprite{width:60px;height:60px}}
+
+/* reading progress */
+.readbar{position:fixed;left:0;right:0;top:0;height:6px;background:rgba(91,58,110,.15);z-index:30}
+.readbar i{display:block;height:100%;background:linear-gradient(90deg,var(--mint),var(--butter),var(--pink),var(--berry))}
+.readbar .runner{position:absolute;top:4px;width:26px;height:26px;animation:run .35s steps(2) infinite;transition:left .1s linear}
+.readbar .runner svg{width:100%;height:100%;image-rendering:pixelated}
+.readbar .runner.back svg{transform:scaleX(-1)}
+.readbar .runner.done{animation:gbob 1s ease-in-out infinite}
+@keyframes run{50%{transform:translateY(-3px) rotate(-6deg)}}
+
+
+.guide.quiet .gbubble{display:none}
+.guide.quiet .gbody::after{content:"💬";position:absolute;right:-6px;top:-8px;font-size:22px;animation:gbob 1.6s ease-in-out infinite}
+.guide.news .gbody::after{content:"💬";animation:ghop .6s ease 3,gbob 1.6s ease-in-out 1.8s infinite}
+.gbubble{font-family:VT323,monospace;font-size:21px;line-height:1.15}
+.gbtns button{font-family:VT323,monospace;font-size:18px}
+.gcount{font-size:16px}
+@media(max-width:700px){.gbubble{font-size:19px}}

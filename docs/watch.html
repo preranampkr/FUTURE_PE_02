@@ -58,14 +58,15 @@ body.render .main{display:block;padding:0}
 body.render .phone{padding:0;box-shadow:none}
 body.render .player{position:static}
 </style>
+<link rel="stylesheet" href="guide.css">
 </head>
 <body>
-<div class="top"><a class="home" href="index.html">◀ CAMPAIGN BOOK</a><span class="demo">40 playable animatics · pixel mock-ups of the real phone-filmed ads</span></div>
-<div class="series" id="series"></div>
+<div class="top"><a class="home" href="index.html">◀ HOME</a><span class="demo">40 playable animatics · pixel mock-ups of the real phone-filmed ads</span></div>
+<div class="series" id="series" data-guide="Hi, I'm Flurry! This is the screening room. Pick a series here, then any of its 8 episodes from the list."></div>
 <div class="main">
   <div class="eps" id="eps"></div>
   <div class="player">
-    <div class="phone"><div class="notch"></div><div id="stage" title="Click to play / pause"></div></div>
+    <div class="phone" data-guide="This is the animatic: a moving storyboard of the real ad. Press PLAY. Turn on SFX for the 8-bit sounds, or VOICE to hear the lines read out."><div class="notch"></div><div id="stage" title="Click to play / pause"></div></div>
     <div class="ctrl">
       <button class="btn" id="play">▶ PLAY</button>
       <button class="btn t" id="snd" aria-pressed="false" title="8-bit sound effects">♪ SFX</button>
@@ -75,7 +76,7 @@ body.render .player{position:static}
     </div>
     <div class="meta" id="meta"></div>
   </div>
-  <div class="script" id="script"></div>
+  <div class="script" id="script" data-guide="The full script. The line that's playing lights up, and you can click any line to jump to it. This is what the person filming follows."></div>
 </div>
 <script src="pixel.js"></script>
 <script src="data/episodes.js"></script>
@@ -125,5 +126,7 @@ $('#scrub').oninput=e=>{anim.pause();sync();anim.seek(e.target.value/1000*anim.d
 addEventListener('keydown',e=>{if(e.code==='Space'&&e.target.tagName!=='INPUT'){e.preventDefault();$('#play').click()}});
 list(); load(epOf(sid,start[1]||1));
 </script>
+<script src="motion.js"></script>
+<script src="guide.js"></script>
 </body>
 </html>
